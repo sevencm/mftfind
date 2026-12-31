@@ -230,7 +230,7 @@ fn fmt_ms(v: f64) -> String {
 
 const ZH: Strings = Strings {
     search_label: "搜索",
-    search_hint: "文件名关键词，多关键词空格分隔（含 \\ 则匹配完整路径）",
+    search_hint: "关键词空格分隔，* 任意字符、? 单字符（含 \\ 匹配完整路径）",
     path_mode: "路径",
     path_mode_tip: "按完整路径而不是文件名匹配；关键词里含 \\ 或 / 时会自动启用",
     choose_scope: "选择索引范围 / 重建",
@@ -287,7 +287,7 @@ const ZH: Strings = Strings {
 
 const EN: Strings = Strings {
     search_label: "Search",
-    search_hint: "Filename keywords, space separated (include \\ to match the whole path)",
+    search_hint: "Keywords space separated; * any chars, ? one char (\\ matches full path)",
     path_mode: "Path",
     path_mode_tip: "Match the full path, not just the file name (enabled automatically when the query contains \\ or /)",
     choose_scope: "Choose volumes / rebuild",

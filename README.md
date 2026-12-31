@@ -94,6 +94,19 @@ The `mft` subcommand is the diagnostic entry point: it prints raw Win32 error co
 so a failed index can be traced to permissions, volume features, or enumeration logic
 in one shot.
 
+### Search syntax
+
+- Space-separated terms are **ANDed**: every term must match.
+- A term is a case-insensitive **substring** match: `sql` matches any name containing `sql`.
+- Terms may contain wildcards: `*` matches any run of characters (possibly empty),
+  `?` matches a single character. For example `boss.*.sql*` matches `boss.2024.sql`,
+  `boss.1.sql.bak`, and `my_boss.1.sql`. A wildcard term is still substring-based
+  (equivalent to wrapping it in `*...*`), and in name mode `*` never crosses a
+  file-name boundary.
+- A query containing `\` or `/` switches to **full-path** matching, where wildcards
+  work too, e.g. `docs\*.sql`.
+- Windows file names cannot contain `*` or `?`, so no escaping is needed.
+
 ### Console behavior
 
 Release builds link as `IMAGE_SUBSYSTEM_WINDOWS`
